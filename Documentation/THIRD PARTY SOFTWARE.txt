@@ -1,0 +1,50 @@
+Y2Kable 1.0 - included components
+
+This folder preserves notices for the software included with Y2Kable. Each component
+retains its own license. See Docs\Licenses. The separate Y2Kable Dependency Sources.zip accompanies the Host and Client downloads. See its README for the source inventory, build instructions and limitations.
+
+Tunarr 1.3.13 - zlib license.
+https://github.com/chrisbenincasa/tunarr
+The supplied Tunarr is an ALTERED Y2Kable build, not an unmodified upstream
+release. Its source snapshot is in the Tunarr folder of the companion. Changes
+include managed-library scanning and shared-stream lifecycle handling.
+
+Meilisearch 1.30.0
+https://github.com/meilisearch/meilisearch/tree/v1.30.0
+Upstream supplies MIT and Business Source License 1.1 components. The upstream
+LICENSE, LICENSE-MIT and LICENSE-EE are preserved separately in Licenses.
+
+FFmpeg / ffprobe n7.1.1-56-gc2184b65d2, build 20250716
+https://github.com/FFmpeg/FFmpeg/tree/c2184b65d2
+https://github.com/BtbN/FFmpeg-Builds
+This build enables GPL and version 3 components. The FFmpeg source for that
+revision is in the companion source download; its license is included here. FFmpeg-Builds maintains the Windows
+build recipes and dependency sources; ffmpeg.exe -version prints the exact
+build configuration. Dependencies retain their own respective licenses.
+
+VideoLAN LibVLC Windows GPL package 3.0.23.1 (VLC 3.0.23)
+https://download.videolan.org/pub/videolan/vlc/3.0.23/
+https://code.videolan.org/videolan/libvlc-nuget
+VLC source is in the companion source download; the GPL notice is included here. The GPL package supplies DVD navigation
+plugins. VLC's source contains build and contrib recipes for its dependencies.
+
+LibVLCSharp and LibVLCSharp.WPF 3.10.1 - LGPL 2.1 or later.
+https://github.com/videolan/libvlcsharp/tree/3.10.1
+Source is in the companion source download; the license is included here. The playback libraries remain separate files.
+
+.NET / Windows Desktop runtime - Microsoft and contributors.
+See DotNet-LICENSE, DotNet-Third-Party-Notices and WindowsDesktop-LICENSE.
+https://github.com/dotnet/runtime
+https://github.com/dotnet/wpf
+
+FLIRC SDK - Flirc Inc. See FLIRC-SDK-LICENSE.txt for its hardware/use terms.
+NVIDIA NVAPI declarations - see NVIDIA-NVAPI-LICENSE.txt.
+SDL3 and SDL GameControllerDB - their notices are included here and beside
+Station's runtime files. https://github.com/libsdl-org/SDL
+https://github.com/mdqinc/SDL_GameControllerDB
+
+hls.js - its existing license is retained under the portal's wwwroot/vendor.
+
+These acknowledgments do not transfer ownership of any third-party work.
+
+The AUX 3 streaming tools use a separate FFmpeg build at ae9f4540cb. See the FFmpeg folder in the companion for both revisions and build configurations. The two Y2Kable VLC filters are distributed under LGPL-2.1-or-later. Their source and build instructions are in Native filters. Each third-party component retains its own license.

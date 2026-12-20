@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup><Y2KableDependenciesRoot Condition="'$(Y2KableDependenciesRoot)' == ''">../Dependencies</Y2KableDependenciesRoot>
+    <Version>1.0.0.0</Version><InformationalVersion>1.0.0.0</InformationalVersion><OutputType>WinExe</OutputType><Title>Y2Kable Client</Title><AssemblyTitle>Y2Kable Client</AssemblyTitle><Product>Y2Kable Client</Product><Description>Y2Kable Client</Description><AssemblyName>Y2Kable.Client</AssemblyName><RootNamespace>Y2Kable</RootNamespace><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Release viewers must carry their runtimes and never depend on a machine installation. -->
+    <PublishSelfContained>true</PublishSelfContained>
+    <AppHostDotNetSearch>AppLocal</AppHostDotNetSearch>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <VlcWindowsX64Enabled>true</VlcWindowsX64Enabled>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <CodePage>65001</CodePage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Y2Kable.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <ProjectReference Include="../Development/Y2Kable.Core/Y2Kable.Core.csproj" />
+    <ProjectReference Include="../Development/Y2Kable.RemoteInput/Y2Kable.RemoteInput.csproj" />
+    <ProjectReference Include="../Development/Y2Kable.Streaming/Y2Kable.Streaming.csproj" />
+    <Compile Remove="OnDemandCatalog.cs;ProgramContentCatalog.cs;FamilyPolicyReceipt.cs;GuideMetadataCatalog.cs;GuideLineupProjection.cs" />
+    <PackageReference Include="LibVLCSharp.WPF" Version="3.10.1" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows.GPL" Version="3.0.23.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Fonts\monotxt.ttf" />
+    <Resource Condition="Exists('Assets\Fonts\monotxt.ttf')" Include="Assets\Fonts\monotxt.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Y2Kable.png" />
+    <Resource Include="Assets\Y2Kable.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Condition="Exists('NativePlugins\LiveBoundaryDrain\liby2kable_drain_plugin.dll')" Include="NativePlugins\LiveBoundaryDrain\liby2kable_drain_plugin.dll" Link="libvlc\win-x64\plugins\demux\liby2kable_drain_plugin.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Remove="Themes/Preview.xaml" />
+    <EmbeddedResource Include="Themes/Preview.xaml" LogicalName="Y2Kable.Themes.Preview.xaml" />
+    <EmbeddedResource Include="Themes/Logo.png" LogicalName="Y2Kable.Themes.Logo.png" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Themes/Halloween/theme.json" LogicalName="Y2Kable.Themes.Halloween.theme.json" /><EmbeddedResource Include="Themes/Halloween/bat.png" LogicalName="Y2Kable.Themes.Halloween.bat.png" /></ItemGroup>
+  <ItemGroup>
+    <Content Condition="Exists('NativePlugins\RetainedStreamPause\liby2kable_pause_plugin.dll')" Include="NativePlugins\RetainedStreamPause\liby2kable_pause_plugin.dll" Link="libvlc\win-x64\plugins\demux\liby2kable_pause_plugin.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="../ViewerThemeProfile.cs" Link="Themes/ViewerThemeProfile.cs" /></ItemGroup>
+
+  <ItemGroup><Compile Remove="Themes/*.cs" /><Compile Include="../Development/Y2Kable.Themes/*.cs" Link="Themes/%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup><Compile Include="../LowResolutionWindows.cs" Link="LowResolutionWindows.cs" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../LanStream/Y2Kable.LanStream.csproj" /><Compile Include="../Aux3View.cs" Link="Aux3View.cs" /></ItemGroup>
+<Import Project="../StreamingDependencies.targets" />  <ItemGroup><Compile Include="../ViewerWaitEffects.cs" Link="ViewerWaitEffects.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../ViewerPlaybackIndicator.cs" Link="ViewerPlaybackIndicator.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../ArchiveReadAhead.cs" /><Compile Include="../ViewerArchiveTransport.cs" /></ItemGroup>
+</Project>

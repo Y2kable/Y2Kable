@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Version>1.0.0.0</Version>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Y2Kable.Management</AssemblyName>
+    <RootNamespace>Y2Kable.Management</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MetadataChecks" />
+    <ProjectReference Include="../Y2Kable.Core/Y2Kable.Core.csproj" />
+    <Compile Include="../Y2Kable.AdminTools/AdminModels.cs" Link="AdminModels.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ChannelManagerService.cs" Link="ChannelManagerService.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ChannelRotationPlanner.cs" Link="ChannelRotationPlanner.cs" />
+    <Compile Include="../Y2Kable.AdminTools/OnDemandManager.cs" Link="OnDemandManager.cs" />
+    <Compile Include="../Y2Kable.AdminTools/PlacementPlanner.cs" Link="PlacementPlanner.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportModels.cs" Link="ProgramImportModels.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportService.cs" Link="ProgramImportService.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportService.Channels.cs" Link="ProgramImportService.Channels.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportService.Editing.cs" Link="ProgramImportService.Editing.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportService.Tunarr.cs" Link="ProgramImportService.Tunarr.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramImportService.Visibility.cs" Link="ProgramImportService.Visibility.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramInventory.cs" Link="ProgramInventory.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramLibraryIndex.cs" Link="ProgramLibraryIndex.cs" />
+    <Compile Include="../Y2Kable.AdminTools/ProgramMetadata.cs" Link="ProgramMetadata.cs" />
+    <Compile Include="../Y2Kable.AdminTools/TagRules.cs" Link="TagRules.cs" />
+    <Compile Include="../Y2Kable.AdminTools/TunarrAdminService.cs" Link="TunarrAdminService.cs" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../../ChannelPackageFiles.cs" Link="ChannelPackageFiles.cs" /></ItemGroup>
+</Project>

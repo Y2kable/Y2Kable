@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms><UseWPF>true</UseWPF>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationIcon>Settings.ico</ApplicationIcon>
+    <StartupObject>SettingsProgram</StartupObject><AssemblyName>Y2Ksettings</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><LangVersion>preview</LangVersion><Nullable>annotations</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo><ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../Development/Y2Kable.RemoteInput/Y2Kable.RemoteInput.csproj" /><None Condition="Exists('../libflirc.dll')" Include="../libflirc.dll" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Settings.ico" LogicalName="Y2Ksettings.Settings.ico" /><EmbeddedResource Include="Brand.png" LogicalName="Y2Ksettings.Brand.png" /></ItemGroup>
+  <ItemGroup><Content Condition="Exists('../ClockPanel/td-usb.exe')" Include="../ClockPanel/td-usb.exe" Link="ClockPanel/td-usb.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Condition="Exists('../ClockPanel/LICENSE.txt')" Include="../ClockPanel/LICENSE.txt" Link="ClockPanel/LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../Development/Y2Kable.Core/Y2Kable.Core.csproj" /><Compile Remove="LocalViewerOptions.cs" /><Compile Include="../../StreamsManagerWindow.cs" Link="StreamsManagerWindow.cs" /></ItemGroup>
+  <ItemGroup>
+    <Page Remove="Themes/Preview.xaml" />
+    <EmbeddedResource Include="Themes/Preview.xaml" LogicalName="Y2Kable.Themes.Preview.xaml" />
+    <EmbeddedResource Include="Themes/Logo.png" LogicalName="Y2Kable.Themes.Logo.png" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Themes/Halloween/theme.json" LogicalName="Y2Kable.Themes.Halloween.theme.json" /><EmbeddedResource Include="Themes/Halloween/bat.png" LogicalName="Y2Kable.Themes.Halloween.bat.png" /></ItemGroup>
+  <PropertyGroup Condition="'$(Y2KableBeta)' == 'true'"><DefineConstants>$(DefineConstants);Y2KABLE_BETA</DefineConstants></PropertyGroup>
+  <ItemGroup><Compile Include="../../ViewerThemeProfile.cs" Link="Themes/ViewerThemeProfile.cs" /></ItemGroup>
+  <ItemGroup><Compile Remove="Themes/*.cs" /><Compile Include="../../Development/Y2Kable.Themes/*.cs" Link="Themes/%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup><Compile Include="../../LowResolutionForms.cs" Link="LowResolutionForms.cs" /></ItemGroup>
+<ItemGroup><Compile Include="../../LowResolutionWindows.cs" Link="LowResolutionWindows.cs" /></ItemGroup><ItemGroup><ProjectReference Include="../../LanStream/Y2Kable.LanStream.csproj" /></ItemGroup><ItemGroup><Content Include="../../StreamingDependencies/NAudio-LICENSE.txt" Link="Docs/NAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Content Include="../../Documentation/AUX 3 - LAN Streaming Guide.txt" Link="Docs/AUX 3 - LAN Streaming Guide.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup><ItemGroup><Compile Include="../../Development/Y2Kable.Recovery/TunarrRecovery.cs" Link="TunarrRecovery.cs" /></ItemGroup></Project>

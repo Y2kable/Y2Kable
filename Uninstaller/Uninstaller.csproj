@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Y2Kable Uninstaller</AssemblyName><Version>1.0.7</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained><PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract><EnableCompressionInSingleFile>true</EnableCompressionInSingleFile><AppHostDotNetSearch>AppLocal</AppHostDotNetSearch>
+    <ApplicationIcon>../Installer/Y2Kable.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Installer/OptionalPrograms.cs"/><Compile Include="../ChannelPackageFiles.cs"/>
+    <Compile Include="../Installer/ServiceNames.cs"/><Compile Include="../Installer/PackageModel.cs"/><Compile Include="../Installer/Discovery.cs"/><Compile Include="../Installer/InstallEngine.cs"/>
+    <Compile Include="../Installer/RemovalModel.cs"/><Compile Include="../Installer/RemovalEngine.cs"/><Compile Include="../Installer/UninstallRegistration.cs"/>
+    <Compile Include="../Installer/UpdaterLayout.cs"/>
+    <EmbeddedResource Include="../Installer/Brand.png" LogicalName="Y2Kable.Brand.png"/>
+    <EmbeddedResource Include="LegacyClientFiles.json" LogicalName="Y2Kable.LegacyClientFiles.json"/>
+  </ItemGroup>
+<ItemGroup><Compile Include="../SetupLayout.cs" Link="SetupLayout.cs"/></ItemGroup></Project>

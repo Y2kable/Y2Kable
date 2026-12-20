@@ -1,0 +1,371 @@
+<Window x:Class="Y2Kable.AdminTools.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Y2Kable.AdminTools"
+        Title="Y2Kable Admin Tools" Width="1380" Height="840" MinWidth="1060" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#252A2F" Closing="Window_Closing">
+    <Window.Resources>
+        <CroppedBitmap x:Key="ProductLogo" Source="/Assets/Y2Kable.png" SourceRect="365,244,2269,1123" />
+        <SolidColorBrush x:Key="Gunmetal" Color="#343A40" />
+        <SolidColorBrush x:Key="DeepGunmetal" Color="#252A2F" />
+        <SolidColorBrush x:Key="GuideBlue" Color="#173B68" />
+        <SolidColorBrush x:Key="KidsBlue" Color="#4F86BE" />
+        <SolidColorBrush x:Key="RemoteRed" Color="#C90F18" />
+        <SolidColorBrush x:Key="LineBrush" Color="#596168" />
+        <LinearGradientBrush x:Key="TransitionalSilver" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#A3A8AB" Offset="0" />
+            <GradientStop Color="#8B9195" Offset="0.5" />
+            <GradientStop Color="#666E74" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="RemoteSilver" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#D9DCDE" Offset="0" />
+            <GradientStop Color="#A3A9AD" Offset="1" />
+        </LinearGradientBrush>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="Foreground" Value="#F6F7F8" />
+        </Style>
+        <Style x:Key="Eyebrow" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#BFC6CA" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Gunmetal}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style x:Key="RemoteButton" TargetType="Button">
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="19,0" />
+            <Setter Property="Margin" Value="0,0,9,0" />
+            <Setter Property="Background" Value="{StaticResource GuideBlue}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#14181B" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.88" /></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38" /><Setter Property="Cursor" Value="Arrow" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SilverButton" TargetType="Button" BasedOn="{StaticResource RemoteButton}">
+            <Setter Property="Background" Value="{StaticResource RemoteSilver}" />
+            <Setter Property="Foreground" Value="#30363B" />
+        </Style>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Height" Value="58" />
+            <Setter Property="Padding" Value="17,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Background" Value="{StaticResource GuideBlue}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#687178" />
+            <Setter Property="BorderThickness" Value="1,0,1,1" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Background" Value="{StaticResource KidsBlue}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tile" Property="Background" Value="{StaticResource KidsBlue}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value="0.65"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#30363B" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="RowBackground" Value="#343A40" />
+            <Setter Property="AlternatingRowBackground" Value="#30363B" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#4C545A" />
+            <Setter Property="VerticalGridLinesBrush" Value="#4C545A" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserResizeRows" Value="False" />
+            <Setter Property="RowHeight" Value="45" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#1D2328" />
+            <Setter Property="Foreground" Value="#DCE1E4" />
+            <Setter Property="BorderBrush" Value="#596168" />
+            <Setter Property="BorderThickness" Value="0,0,1,1" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="White" />
+            <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#173B68"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Sidebar (225), margins (68), heading/description (419), actions
+             (304) and 24 units of breathing room. Only the content gets a
+             minimum, so the normal window scroller handles small screens. -->
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Visibility, ElementName=ProgramsPage}" Value="Visible">
+                        <Setter Property="MinWidth" Value="1040" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="82" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource TransitionalSilver}" BorderBrush="#111416" BorderThickness="0,0,0,3">
+            <Grid Margin="24,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image RenderOptions.BitmapScalingMode="HighQuality" Source="{StaticResource ProductLogo}" Height="64" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="Y2Kable" />
+                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="SERVER ADMINISTRATION" Style="{StaticResource Eyebrow}" Foreground="White" />
+                        <TextBlock Text="ADMIN TOOLS" FontSize="18" FontWeight="SemiBold" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="TopStatusDot" Width="9" Height="9" Fill="#727A80" Margin="0,0,8,0" />
+                    <TextBlock x:Name="TopStatusText" Text="CHECKING SERVER" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" />
+                    <Border Width="1" Height="28" Background="#343A40" Margin="17,0" />
+                    <TextBlock x:Name="ClockText" Text="--:-- --" FontWeight="Bold" FontSize="17" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="225" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="#1A1E22" BorderBrush="#090B0C" BorderThickness="0,0,2,0" Padding="13,22,13,16">
+                <DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"><StackPanel x:Name="NavigationPanel">
+                        <Button Content="Dashboard" Tag="Dashboard" Click="Navigation_Click" Style="{StaticResource NavButton}" BorderThickness="1" />
+                        <Button Content="Program Manager" Tag="Programs" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="Channel Manager" Tag="Channels" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="On Demand" Tag="OnDemand" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="External Video" Click="Streams_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="Detailed Guide" Tag="DetailedGuide" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="Scheduler" Tag="Scheduler" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="Filler / Ads" Tag="Commercials" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="PC Controls" Tag="Family" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                        <Button Content="Maintenance" Tag="Maintenance" Click="Navigation_Click" Style="{StaticResource NavButton}" />
+                    </StackPanel></ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <DockPanel Grid.Column="1" Background="#252A2F">
+                <StackPanel x:Name="ActivityFooter" DockPanel.Dock="Bottom" Background="#191D21" Visibility="Collapsed">
+                    <TextBlock x:Name="ProgramActivityText" Margin="16,7,16,6" FontSize="12" Foreground="#C5CBCF"
+                               TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+                    <ProgressBar x:Name="ActivityBar" Height="5" AutomationProperties.Name="Working" Visibility="Collapsed" />
+                </StackPanel>
+                <TextBlock x:Name="OperationStatusText" DockPanel.Dock="Top" Foreground="#B7BEC3" TextWrapping="Wrap" Margin="34,8,20,0">
+                    <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=ProgramActivityText}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                        <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                        <Trigger Property="Text" Value="Ready."><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                    </Style.Triggers></Style></TextBlock.Style>
+                </TextBlock>
+                <Grid>
+
+                <ScrollViewer x:Name="DashboardPage" Margin="34,27,34,30" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid MinWidth="730" MinHeight="545" Width="{Binding ViewportWidth, ElementName=DashboardPage}" Height="{Binding ViewportHeight, ElementName=DashboardPage}">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="SERVER OVERVIEW" Style="{StaticResource Eyebrow}" /><TextBlock Text="Dashboard" FontSize="34" Margin="0,4,0,0" /><TextBlock Text="Live health and quick controls for this Y2Kable server." Foreground="#B5BDC2" FontSize="14" Margin="0,7,0,0" /></StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom"><Button Content="REFRESH" Style="{StaticResource SilverButton}" Click="Refresh_Click" /><Button Content="OPEN Y2KABLE" Style="{StaticResource RemoteButton}" Click="OpenY2Kable_Click" /></StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid Grid.Row="1" Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource Panel}" Margin="0,0,8,0">
+                                    <StackPanel><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="SYSTEM" Style="{StaticResource Eyebrow}" /><TextBlock x:Name="SystemHeadline" Text="Checking server…" FontSize="22" Margin="0,5,0,0" /></StackPanel><Border Grid.Column="1" BorderBrush="#5F686E" BorderThickness="1" CornerRadius="15" Padding="11,6"><StackPanel Orientation="Horizontal"><Ellipse x:Name="SystemStatusDot" Width="8" Height="8" Fill="#727A80" Margin="0,0,7,0" /><TextBlock x:Name="SystemStatusText" Text="CHECKING" FontSize="10" FontWeight="Bold" /></StackPanel></Border></Grid>
+                                        <UniformGrid Columns="2" Margin="0,20,0,15"><StackPanel><TextBlock x:Name="ChannelCountText" Text="–" HorizontalAlignment="Center" FontSize="27" FontWeight="Bold" /><TextBlock Text="Channels" HorizontalAlignment="Center" Foreground="#AAB2B7" FontSize="11" /></StackPanel><StackPanel><TextBlock x:Name="AvailableCountText" Text="–" HorizontalAlignment="Center" FontSize="27" FontWeight="Bold" /><TextBlock Text="Playable media files" HorizontalAlignment="Center" Foreground="#AAB2B7" FontSize="11" /></StackPanel></UniformGrid>
+                                        <Border Height="1" Background="#596168" /><Grid Margin="0,13,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="Tunarr service" Foreground="#AAB2B7" FontSize="11" /><TextBlock x:Name="TunarrDetailText" Grid.Column="1" Text="Checking…" FontSize="11" FontWeight="Bold" /></Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource Panel}" Margin="8,0,0,0" Background="#1F252A">
+                                    <StackPanel><TextBlock Text="QUICK RECOVERY" Style="{StaticResource Eyebrow}" /><TextBlock Text="Tunarr controls" FontSize="21" Margin="0,5,0,0" /><TextBlock Text="Get the server working and repair automatic startup." TextWrapping="Wrap" Foreground="#C9CED1" FontSize="13" Margin="0,10,0,18" /><Button x:Name="RearmButton" Content="FIX Y2KABLE" Style="{StaticResource RemoteButton}" HorizontalAlignment="Stretch" Margin="0,0,0,10" Click="RearmTunarr_Click" /><TextBlock Text="Preserves your library and leaves a working Tunarr running." Foreground="#929BA0" FontSize="10" TextWrapping="Wrap" /></StackPanel>
+                                </Border>
+                            </Grid>
+                            <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="0">
+                                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><Grid Margin="20,18,20,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="LIVE CHANNELS" Style="{StaticResource Eyebrow}" /><TextBlock Text="Channel health" FontSize="20" Margin="0,5,0,0" /></StackPanel><TextBlock x:Name="LastCheckedText" Grid.Column="1" Text="Not checked" Foreground="#AAB2B7" FontSize="11" VerticalAlignment="Center" /></Grid>
+                                    <DataGrid Grid.Row="1" x:Name="DashboardChannelGrid" MaxHeight="650" VerticalAlignment="Top" HorizontalScrollBarVisibility="Auto"
+                                              EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                              VirtualizingPanel.CacheLength="0" ScrollViewer.CanContentScroll="True" BorderThickness="0,1,0,0" VerticalScrollBarVisibility="Auto">
+                                        <DataGrid.Columns><DataGridTextColumn Header="CHANNEL" Binding="{Binding Number}" Width="75" /><DataGridTemplateColumn Header="NAME" Width="2*" MinWidth="145" ><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="{Binding SourceLabel, Mode=OneWay}" FontSize="11" Foreground="#AAB0B6"/></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="SCHEDULED" Binding="{Binding ScheduledPrograms}" Width="120" /><DataGridTextColumn Header="SESSIONS" Binding="{Binding ActiveSessions}" Width="100" /><DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="170"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="FontWeight" Value="Bold" /><Setter Property="Foreground" Value="{Binding StatusColor}" /></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn></DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                    </Grid>
+                </Grid>
+                </ScrollViewer>
+
+                <Grid x:Name="ProgramsPage" Visibility="Collapsed" Margin="34,27,34,30">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="MEDIA LIBRARY" Style="{StaticResource Eyebrow}" /><TextBlock Text="Program Manager" FontSize="34" Margin="0,4,0,0" /><TextBlock Text="Add, reconnect, inspect, and maintain everything Y2Kable can play." Foreground="#B5BDC2" FontSize="14" Margin="0,7,0,0" /></StackPanel><StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom"><Button Content="ADD A PROGRAM" Style="{StaticResource RemoteButton}" Click="AddProgram_Click" /><Button  Content="CHECK LIBRARY" Style="{StaticResource RemoteButton}" VerticalAlignment="Bottom" Click="CheckLibrary_Click" /></StackPanel></Grid>
+
+                    <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="0">
+                        <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+<Grid Margin="20,18,20,14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="LIBRARY INVENTORY" Style="{StaticResource Eyebrow}" /><TextBlock Text="Programs" FontSize="20" Margin="0,5,0,0" /><TextBlock Text="Uncheck Show to hide a program without deleting files. Edit opens its saved settings." Foreground="#C8CDD0" Margin="0,8,0,0" TextWrapping="Wrap" /></StackPanel><Grid Grid.Column="1" Width="210" Height="36" VerticalAlignment="Center" Margin="16,0,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="ProgramSearchBox" Padding="9,7" Background="#20252A" Foreground="White" CaretBrush="White" BorderBrush="#687178" TextChanged="ProgramSearch_Changed" PreviewKeyDown="Search_KeyDown" ToolTip="Search programs…" AutomationProperties.Name="Search programs…"/>
+        <TextBlock Text="Search programs…" Margin="10,0,0,0" Foreground="#BFC6CA" VerticalAlignment="Center" IsHitTestVisible="False">
+            <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=ProgramSearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+        </TextBlock>
+        <Button Grid.Column="1" Content="×" Tag="Programs" Click="SearchClear_Click" ToolTip="Clear search" AutomationProperties.Name="Clear program search" MinWidth="0" Width="30" Height="36" Margin="0" Padding="0" FontSize="20" Background="#20252A" Foreground="White" BorderBrush="#687178" Focusable="False"/>
+    </Grid></Grid>
+                            <DataGrid Grid.Row="1" x:Name="ShowHealthGrid" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.CacheLength="0" ScrollViewer.CanContentScroll="True" BorderThickness="0,1,0,0" MinHeight="200" MaxHeight="650">
+                                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Enabled}" Value="False"><Setter Property="Opacity" Value="0.55" /></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="SHOW" Width="65"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Enabled, Mode=OneWay}" Click="ProgramVisibility_Click" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="Checked = available; unchecked = hidden. No files are deleted." /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="PROGRAM" Width="*" MinWidth="240" ><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="{Binding SourceLabel, Mode=OneWay}" FontSize="11" Foreground="#AAB0B6"/></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="FILES" Binding="{Binding Available}" Width="75" />
+                                    <DataGridTextColumn Header="MISSING" Binding="{Binding Missing}" Width="75" />
+                                    <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="115"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="FontWeight" Value="Bold" /><Setter Property="Foreground" Value="{Binding StatusColor}" /></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+                                    <DataGridTemplateColumn Header="EDIT" Width="115"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="EDIT" Style="{StaticResource SilverButton}" Height="30" Margin="6,3" Padding="12,2" Click="EditProgram_Click" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="ChannelsPage" Visibility="Collapsed" Margin="34,27,34,30">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,20"><TextBlock Text="LINEAR TELEVISION" Style="{StaticResource Eyebrow}" /><TextBlock Text="Channel Manager" FontSize="34" Margin="0,4,0,0" /><TextBlock Text="Edit channel identities, visibility, and the programs that belong to each channel." Foreground="#B5BDC2" FontSize="14" Margin="0,7,0,0" /></StackPanel>
+                    <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="0">
+                        <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Grid Margin="16,16,16,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><WrapPanel>
+                                <Button Content="ADD CHANNEL" Style="{StaticResource RemoteButton}" Click="AddChannel_Click"/>
+                                <Button Content="IMPORT IPTV" Style="{StaticResource RemoteButton}" Click="ImportIptv_Click"/>
+                                <Button Content="EDIT CHANNEL" Style="{StaticResource SilverButton}" Click="EditChannel_Click"/>
+                                <Button Content="IMPORT / UPDATE CHANNEL" Style="{StaticResource SilverButton}" Click="ManageSharedChannel_Click"/>
+                                <Button Content="EXTRACT A CHANNEL" Style="{StaticResource SilverButton}" Click="ExtractChannel_Click" ToolTip="Create a channel package from a Spelunkr link. Review it before importing."/>
+                                <Button Content="EXPORT CHANNEL" Style="{StaticResource SilverButton}" Click="ExportChannel_Click"/>
+                                <Button Content="EDIT PROGRAMS" Style="{StaticResource SilverButton}" Click="EditChannelPrograms_Click"/>
+                                <Button Content="EDIT FILLER" Style="{StaticResource SilverButton}" Click="EditChannelCommercials_Click"/>
+                                <Button Content="SHUFFLE SCHEDULE" Style="{StaticResource SilverButton}" Click="ShuffleChannel_Click" ToolTip="Reshuffle the selected channel's upcoming two-week schedule. The current program finishes; saved programming rules and dated events remain."/>
+                            </WrapPanel><Grid Grid.Column="1" Width="210" Height="36" VerticalAlignment="Center" Margin="16,0,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="ChannelSearchBox" Padding="9,7" Background="#20252A" Foreground="White" CaretBrush="White" BorderBrush="#687178" TextChanged="ChannelSearch_Changed" PreviewKeyDown="Search_KeyDown" ToolTip="Search name or number…" AutomationProperties.Name="Search name or number…"/>
+        <TextBlock Text="Search name or number…" Margin="10,0,0,0" Foreground="#BFC6CA" VerticalAlignment="Center" IsHitTestVisible="False">
+            <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=ChannelSearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+        </TextBlock>
+        <Button Grid.Column="1" Content="×" Tag="Channels" Click="SearchClear_Click" ToolTip="Clear search" AutomationProperties.Name="Clear channel search" MinWidth="0" Width="30" Height="36" Margin="0" Padding="0" FontSize="20" Background="#20252A" Foreground="White" BorderBrush="#687178" Focusable="False"/>
+    </Grid></Grid>
+                            <TextBlock Grid.Row="1" Text="Select a channel, then Shuffle Schedule to change its upcoming lineup. The current program finishes; saved rules and dated events stay in place. Resolution and Hide save immediately; a new resolution applies to the next Tunarr stream." TextWrapping="Wrap" Foreground="#BFC6CA" Margin="16,0,16,14"/>
+                            <DataGrid Grid.Row="2" x:Name="ChannelManagerGrid" MaxHeight="940" VerticalAlignment="Top" EnableRowVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.CacheLength="0" ScrollViewer.CanContentScroll="True" BorderThickness="0,1,0,0" SelectionMode="Single" MinHeight="200">
+                                <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"><Setter Property="Padding" Value="6,0"/></Style></DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="NO." Binding="{Binding Number}" Width="35"/>
+                                    <DataGridTemplateColumn Header="CHANNEL" Width="*" MinWidth="185"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock VerticalAlignment="Center" TextWrapping="Wrap"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="{Binding SourceLabel, Mode=OneWay}" FontSize="11" Foreground="#AAB0B6"/></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="HIDE" Width="45"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Hidden, Mode=OneWay}" Click="ChannelVisibility_Click" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="Hide everywhere (Tunarr Stealth Mode)"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="KID MODE" Width="90"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox Tag="Kids" IsChecked="{Binding HideDuringKidMode, Mode=OneWay}" Click="ChannelVisibility_Click" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="Hide only while Y2Kable Kid Mode is on"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="RESOLUTION" Width="125"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <ComboBox ItemsSource="{Binding ResolutionChoices}" SelectedItem="{Binding Resolution, Mode=OneWay}" DisplayMemberPath="Label"
+                                                  IsEnabled="{Binding CanSetResolution}" SelectionChanged="ChannelResolution_SelectionChanged"
+                                                  ToolTip="{Binding Resolution.Description}" Foreground="#20252A" Margin="3" MinHeight="28" VerticalAlignment="Center"/>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="PROGRAMS" Binding="{Binding ScheduledPrograms}" Width="80"/>
+                                    <DataGridTextColumn Header="SESSIONS" Binding="{Binding ActiveSessions}" Width="65"/>
+                                    <DataGridTextColumn Header="READINESS" Binding="{Binding Status}" Width="105"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="OnDemandPage" Visibility="Collapsed" Margin="34,27,34,30">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="CATALOG ORGANIZATION" Style="{StaticResource Eyebrow}"/><TextBlock Text="On Demand Manager" FontSize="34" Margin="0,4,0,0"/><TextBlock Text="Manage TV series and standalone movies from the Movies folder. Movies bundled with a series are available through its Edit button." Foreground="#B5BDC2" FontSize="14" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+                        <Button Grid.Column="1" Content="ADD A PROGRAM" Style="{StaticResource RemoteButton}" VerticalAlignment="Bottom" Click="AddProgram_Click"/>
+                    </Grid>
+                    <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="16" Margin="0,0,0,14">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="210"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <TextBox x:Name="OnDemandSearchBox" Height="38" Padding="11,7" Background="#20252A" Foreground="White" CaretBrush="White" BorderBrush="#687178" TextChanged="OnDemandFilter_Changed" ToolTip="Search program, type, classification, or channel"/>
+                            <ComboBox x:Name="OnDemandFilterCombo" Grid.Column="1" Width="175" Height="38" Margin="12,0,0,0" Foreground="#20252A" SelectionChanged="OnDemandFilter_Changed"><ComboBoxItem Content="All programs" IsSelected="True"/><ComboBoxItem Content="Included"/><ComboBoxItem Content="Excluded"/><ComboBoxItem Content="TV series"/><ComboBoxItem Content="Movies"/><ComboBoxItem Content="Kids"/><ComboBoxItem Content="Adult restricted"/><ComboBoxItem Content="Waiting for media"/></ComboBox>
+                            <Button Grid.Column="2" Content="REFRESH CATALOG" Style="{StaticResource SilverButton}" Height="38" Margin="12,0,12,0" Click="RefreshOnDemand_Click"/>
+                            <TextBlock x:Name="OnDemandSummaryText" Grid.Column="3" Text="Catalog not loaded" Foreground="#C9CED1" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="0">
+                        <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <StackPanel Margin="18,15,18,12"><TextBlock Text="PROGRAM CATALOG" Style="{StaticResource Eyebrow}"/><TextBlock Text="On Demand availability and organization" FontSize="20" Margin="0,5,0,0"/><TextBlock Text="The On Demand switch changes the client catalog directly. Classify controls TV-guide color and Kid Mode restrictions; Edit opens every saved program setting." Foreground="#C8CDD0" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+                            <DataGrid Grid.Row="1" x:Name="OnDemandGrid" BorderThickness="0,1,0,1" SelectionMode="Single" MinHeight="220" HorizontalScrollBarVisibility="Auto">
+                                <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Program.Enabled}" Value="False"><Setter Property="Opacity" Value="0.55"/></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="ON DEMAND" Width="90"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Included, Mode=OneWay}" IsEnabled="{Binding CanManage}" Click="OnDemandInclusion_Click" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="{Binding ManagementTip}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="PROGRAM" Width="*" MinWidth="170"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="{Binding SourceLabel, Mode=OneWay}" FontSize="11" Foreground="#AAB0B6"/></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="TYPE" Binding="{Binding Type}" Width="90"/>
+                                    <DataGridTextColumn Header="CLASSIFICATION" Binding="{Binding Classification}" Width="125"/>
+                                    <DataGridTextColumn Header="CHANNELS" Binding="{Binding Channels}" Width="145"/>
+                                    <DataGridTextColumn Header="FILES" Binding="{Binding Files}" Width="62"/>
+                                    <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="120"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="{Binding StatusColor}"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+                                    <DataGridTemplateColumn Header="CLASSIFY" Width="100"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="CLASSIFY" Style="{StaticResource SilverButton}" Height="29" Margin="5,3" Padding="8,2" IsEnabled="{Binding CanManage}" Click="ClassifyOnDemand_Click"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="EDIT" Width="78"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="EDIT" Style="{StaticResource SilverButton}" Height="29" Margin="5,3" Padding="8,2" Click="EditOnDemandProgram_Click"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="OnDemandStatusText" Grid.Row="2" Text="Included programs appear in the Y2Kable client; excluded programs remain in your library and channels." Foreground="#BFC6CA" Margin="18,11,18,13" TextWrapping="Wrap"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <local:SchedulerView x:Name="SchedulerPage" Visibility="Collapsed" />
+                <local:DetailedGuideView x:Name="DetailedGuidePage" Visibility="Collapsed" />
+                <local:CommercialsView x:Name="CommercialsPage" Visibility="Collapsed" />
+                <local:FamilyControlsView x:Name="FamilyPage" Visibility="Collapsed" />
+
+                <Grid x:Name="MaintenancePage" Visibility="Collapsed" Margin="34,27,34,30"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><StackPanel Margin="0,0,0,20"><TextBlock Text="LOCAL SERVER TOOLS" Style="{StaticResource Eyebrow}" /><TextBlock Text="Maintenance" FontSize="34" Margin="0,4,0,0" /><TextBlock Text="Safe recovery controls for the server PC. These preserve media, metadata, schedules, and household state." Foreground="#B5BDC2" FontSize="14" Margin="0,7,0,0" /></StackPanel><ScrollViewer Grid.Row="1"><StackPanel>
+                    <CheckBox x:Name="OfflineModeBox" Content="Offline Mode" Click="OfflineMode_Click" Foreground="#F6F7F8" FontSize="16" FontWeight="SemiBold" VerticalContentAlignment="Center" HorizontalAlignment="Left" />
+                    <TextBlock Text="Internet Archive channels play available local media only. Internet Archive filler is skipped on all channels." TextWrapping="Wrap" Foreground="#B5BDC2" Margin="0,5,0,16" />
+
+<Border Style="{StaticResource Panel}" Margin="0,0,0,15"><StackPanel>
+<TextBlock Text="MEDIA ORGANIZATION" Style="{StaticResource Eyebrow}"/>
+<TextBlock Text="Media Library Folder (Recommended)" FontSize="24" Margin="0,6,0,0"/>
+<TextBlock Text="Check your registered programs and look for new content in an optional parent folder. Review findings before adding or restoring anything." TextWrapping="Wrap" Foreground="#C9CED1" Margin="0,10,0,16"/>
+<WrapPanel><Button Content="CHECK LIBRARY" Style="{StaticResource RemoteButton}" Click="CheckLibrary_Click"/><Button Content="CHOOSE / CHANGE / CLEAR FOLDER" Style="{StaticResource SilverButton}" Click="ParentMediaFolder_Click"/></WrapPanel>
+</StackPanel></Border><Border Style="{StaticResource Panel}" Margin="0,0,0,15"><StackPanel><TextBlock Text="STARTUP RECOVERY" Style="{StaticResource Eyebrow}"/><TextBlock Text="Fix Y2Kable" FontSize="24" Margin="0,6,0,0"/><TextBlock Text="Get the server working and repair automatic startup. A working Tunarr stays running; your saved library is preserved." TextWrapping="Wrap" Foreground="#C9CED1" FontSize="14" Margin="0,10,0,18"/><WrapPanel><Button Content="FIX Y2KABLE" Background="#C62230" Style="{StaticResource RemoteButton}" Click="RepairTunarr_Click" Padding="28,16" Margin="0,0,15,0"/><Button Content="STARTUP SETUP" Style="{StaticResource SilverButton}" Click="StartupSetup_Click"/></WrapPanel><TextBlock Text="The desktop Fix Y2Kable shortcut runs this same repair, even when Admin Tools cannot open." Foreground="#B5BDC2" TextWrapping="Wrap" Margin="0,14,0,0"/></StackPanel></Border><Border Style="{StaticResource Panel}" Margin="0,0,0,15"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="HOUSEHOLD API" Style="{StaticResource Eyebrow}"/><TextBlock Text="Household Server" FontSize="21" Margin="0,6,0,0"/><TextBlock Text="Start the local background service used by the future web portal and network clients. It keeps running after Admin Tools closes; LAN access stays disabled during local testing." Foreground="#C9CED1" FontSize="13" Margin="0,8,20,0" TextWrapping="Wrap"/></StackPanel><Button Grid.Column="1" Content="START SERVER" Style="{StaticResource RemoteButton}" VerticalAlignment="Center" Click="StartHouseholdServer_Click"/></Grid></Border><Border Style="{StaticResource Panel}" Margin="0,0,0,15"><StackPanel><TextBlock Text="LIBRARY CLEANUP" Style="{StaticResource Eyebrow}"/><TextBlock Text="Keep for later or forget permanently" FontSize="21" Margin="0,6,0,0"/><TextBlock Text="Missing files leave active schedules automatically. Review saved missing content by series, season or individual file. No video files are deleted." TextWrapping="Wrap" Margin="0,8,0,14"/><Button Content="CLEAN UP LIBRARY" Style="{StaticResource RemoteButton}" Click="CleanupLibrary_Click" HorizontalAlignment="Left"/></StackPanel></Border><Border Style="{StaticResource Panel}" Margin="0,0,0,15"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="ROUTINE CONTENT CHANGES" Style="{StaticResource Eyebrow}" /><TextBlock Text="Rescan Content" FontSize="21" Margin="0,6,0,0" /><TextBlock Text="Refresh registered content in Tunarr. To review new files, missing items or saved setups first, use Check Library above." Foreground="#C9CED1" FontSize="13" Margin="0,8,20,0" TextWrapping="Wrap" /></StackPanel><Button Grid.Column="1" Content="RESCAN CONTENT" Style="{StaticResource SilverButton}" VerticalAlignment="Center" Click="RescanContent_Click" /></Grid></Border><Border Style="{StaticResource Panel}" Margin="0,0,0,15"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="BLACK, FROZEN, OR STALE VIDEO" Style="{StaticResource Eyebrow}" /><TextBlock Text="Repair Playback" FontSize="21" Margin="0,6,0,0" /><TextBlock Text="Reset Tunarr's active stream sessions without changing channel schedules, metadata, favorites, or media." Foreground="#C9CED1" FontSize="13" Margin="0,8,20,0" TextWrapping="Wrap" /></StackPanel><Button Grid.Column="1" Content="REPAIR PLAYBACK" Style="{StaticResource RemoteButton}" VerticalAlignment="Center" Click="RepairPlayback_Click" /></Grid></Border>
+<Border Style="{StaticResource Panel}" Margin="0,0,0,15"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="PLAYBACK REVIEW" Style="{StaticResource Eyebrow}" /><TextBlock Text="Review playback" FontSize="21" Margin="0,6,0,0" /><TextBlock Text="Review playback warnings and files marked with F3." Foreground="#C9CED1" FontSize="13" Margin="0,8,20,0" TextWrapping="Wrap" /></StackPanel><Button Grid.Column="1" Content="REVIEW CONTENT" Style="{StaticResource RemoteButton}" VerticalAlignment="Center" Click="ReviewArchiveWarnings_Click" /></Grid></Border></StackPanel></ScrollViewer></Grid>
+                </Grid>
+            </DockPanel>
+        </Grid>
+
+
+    </Grid>
+</Window>

@@ -1,0 +1,10 @@
+Y2Kable AUX 3 uses a separate FFmpeg build for Windows Graphics Capture and low-latency H.264/AAC streaming. The existing TV and commercial scanning FFmpeg installations are unchanged.
+
+FFmpeg N-129166-gae9f4540cb-20261121, Windows x64 GPL build.
+Copyright (c) the FFmpeg developers and linked-library authors.
+License: GPL version 3 or later, as described in LICENSE.txt and FFmpeg build configuration.
+Official project and source: https://ffmpeg.org/ and https://github.com/FFmpeg/FFmpeg/tree/ae9f4540cb
+Build distribution and recipes: https://github.com/FFmpeg-Builds/FFmpeg-Builds
+Pinned release, checksums and rebuild provenance: dependency.json.
+Run ffmpeg.exe -version for the complete build configuration and linked libraries.
+The bundled executable is not modified by Y2Kable. Receiver decoding and sender capture run only during an active AUX 3 session.

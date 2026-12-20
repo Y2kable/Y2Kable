@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><Version>1.0.0.0</Version>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Y2Kable TV Service</AssemblyName><AssemblyTitle>Y2Kable TV Service</AssemblyTitle><Title>Y2Kable TV Service</Title><Product>Y2Kable TV Service</Product><Description>Y2Kable TV Service</Description>
+    <RootNamespace>Y2Kable.Server</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Y2Kable.Core/Y2Kable.Core.csproj" />
+    <ProjectReference Include="../Y2Kable.Streaming/Y2Kable.Streaming.csproj" />
+    <ProjectReference Include="../Y2Kable.Contracts/Y2Kable.Contracts.csproj" />
+    <ProjectReference Include="../Y2Kable.Management/Y2Kable.Management.csproj" />
+  </ItemGroup>
+  <ItemGroup><Content Remove="Starter Channels/**" /><Content Include="Starter Channels/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+</Project>

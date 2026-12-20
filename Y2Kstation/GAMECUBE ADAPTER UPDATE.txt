@@ -1,0 +1,3 @@
+Y2K Station | Gamecube Adapter Update
+
+For a GameCube adapter using direct USB access in Dolphin, close other applications using the adapter before starting the game. Review the adapter settings in Dolphin if the controller is unavailable.

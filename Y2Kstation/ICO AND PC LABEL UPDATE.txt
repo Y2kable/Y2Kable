@@ -1,0 +1,3 @@
+Y2K Station | Ico And Pc Label Update
+
+Station can use ICO files for PC game artwork. Check the detected image for each game and choose another if necessary.

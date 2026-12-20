@@ -1,0 +1,3 @@
+Y2K Station | Known Issues
+
+If games stutter when launched through Y2Kable, try the same game directly in Station to isolate the issue. Include the emulator, display mode and reproduction steps in a report. Remove private file paths and library details before sharing logs.

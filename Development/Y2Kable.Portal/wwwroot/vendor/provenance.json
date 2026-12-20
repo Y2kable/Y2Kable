@@ -1,0 +1,9 @@
+{
+  "name": "hls.js",
+  "version": "1.7.2",
+  "release": "https://github.com/video-dev/hls.js/releases/download/v1.7.2/release.zip",
+  "releaseSha256": "6bdb7dcdcf22b23e29d5b324d866f5a589120a178f304aae1f793ead0af9666f",
+  "hlsMinJsSha256": "afcde07437ec84b072fe8782e772ceb5046eac751b2719f73ae0d83d763bc3f5",
+  "licenseSource": "https://raw.githubusercontent.com/video-dev/hls.js/v1.7.2/LICENSE",
+  "licenseSha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db"
+}

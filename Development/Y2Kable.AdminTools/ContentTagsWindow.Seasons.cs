@@ -1,0 +1,14 @@
+using System.Windows;using System.Windows.Controls;using System.Windows.Controls.Primitives;using System.Windows.Media;using Y2Kable.Core;
+namespace Y2Kable.AdminTools;
+public sealed class SeasonalDatesWindow:MetadataEditorWindow
+{
+ public SeasonalDatesWindow():base("Seasonal dates","Month and day only · repeat yearly until edited",640,600){
+  var store=new SeasonalCalendarStore();var rows=new StackPanel();var edits=new List<(string Id,TextBox Name,Button Start,Button End)>();
+  Button DateButton(int month,int day){var b=new Button{Tag=(month,day),Content=$"{month:00}/{day:00}",Padding=new(8),Margin=new(8,0,0,0)};b.Click+=(_,_)=>{var md=((int,int))b.Tag;var calendar=new Calendar{DisplayDate=new DateTime(DateTime.Today.Year,md.Item1,Math.Min(md.Item2,DateTime.DaysInMonth(DateTime.Today.Year,md.Item1)))};var popup=new Popup{Child=calendar,PlacementTarget=b,StaysOpen=false};calendar.SelectedDatesChanged+=(_,_)=>{if(calendar.SelectedDate is {} d){b.Tag=(d.Month,d.Day);b.Content=d.ToString("MM/dd");popup.IsOpen=false;}};popup.IsOpen=true;};return b;}
+  void Add(SeasonalWindow w){var line=new StackPanel{Orientation=Orientation.Horizontal,Margin=new(0,6,0,6)};var name=Input();name.Width=230;name.Text=w.Name;var a=DateButton(w.StartMonth,w.StartDay);var b=DateButton(w.EndMonth,w.EndDay);var item=(w.Id,name,a,b);edits.Add(item);line.Children.Add(name);line.Children.Add(a);line.Children.Add(new TextBlock{Text=" to ",VerticalAlignment=VerticalAlignment.Center});line.Children.Add(b);rows.Children.Add(line);}
+  foreach(var w in store.Load().Windows)Add(w);rows.Children.Add(Button("Add season",()=>Add(new(Guid.NewGuid().ToString(),"New season",1,1,12,31))));
+  rows.Children.Add(new TextBlock{Text="Thanksgiving and other moving holidays do NOT change automatically. Update their dates when needed. Feb 29 applies only in leap years. Saving dates refreshes channel schedules in the background.",TextWrapping=TextWrapping.Wrap,Margin=new(0,14,0,8),Foreground=Silver});
+  var error=new TextBlock{Foreground=Brushes.Gold,TextWrapping=TextWrapping.Wrap};rows.Children.Add(error);Body.Children.Add(new ScrollViewer{Content=rows,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
+  Footer.Children.Add(Button("Save dates",()=>{try{store.Save(new(){Windows=edits.Select(e=>{var a=((int,int))e.Start.Tag;var b=((int,int))e.End.Tag;return new SeasonalWindow(e.Id,e.Name.Text.Trim(),a.Item1,a.Item2,b.Item1,b.Item2);}).ToArray()});var catalog=Y2KableRuntimeConfig.Load().ProgramCatalogRoot;var folder=ClockScheduleStore.Folder(catalog);if(System.IO.Directory.Exists(folder))foreach(var f in System.IO.Directory.EnumerateFiles(folder,"*.json")){var id=System.IO.Path.GetFileNameWithoutExtension(f);if(ClockScheduleStore.Load(catalog,id) is {} state)ClockScheduleStore.Save(catalog,id,state with{EventRefreshAfter=0});}DialogResult=true;}catch(Exception ex){error.Text=ex.Message;}}));
+ }
+}

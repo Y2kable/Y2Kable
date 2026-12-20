@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Version>1.0.0.0</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Y2Kable.Core</AssemblyName>
+    <RootNamespace>Y2Kable.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Y2Kable.AdminTools/FamilySettingsStore.cs" Link="Family/FamilySettingsStore.cs" />
+    <Compile Include="../Y2Kable.AdminTools/LibraryMaintenance.cs" Link="Library/LibraryMaintenance.cs" />
+    <Compile Include="../Y2Kable.AdminTools/MediaAvailability.cs" Link="Library/MediaAvailability.cs" />
+    <Compile Include="../Y2Kable/ProgramContentCatalog.cs" Link="Catalog/ProgramContentCatalog.cs" />
+    <Compile Include="../Y2Kable/OnDemandCatalog.cs" Link="Catalog/OnDemandCatalog.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+  </ItemGroup>
+</Project>

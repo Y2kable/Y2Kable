@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Halloween",
+  "colors": {
+    "panel": "#442266",
+    "silverTop": "#704290",
+    "silverMiddle": "#543078",
+    "silverBottom": "#32184C",
+    "channelColumn": "#442266",
+    "television": "#442266",
+    "sports": "#51306B",
+    "kids": "#603880",
+    "movies": "#37204E",
+    "highlight": "#FF9900",
+    "text": "#00FF00",
+    "darkText": "#21102E",
+    "channelText": "#FFF3E8",
+    "accentText": "#FF9900",
+    "infoTime": "#FFF3E8",
+    "mutedText": "#FFF3E8",
+    "statusText": "#FFF3E8",
+    "description": "#FFF3E8",
+    "favorite": "#FF9900",
+    "frame": "#21102E",
+    "divider": "#704290",
+    "gridLine": "#704290",
+    "buttonBorder": "#21102E",
+    "buttonBlackTop": "#32184C",
+    "buttonBlackBottom": "#21102E",
+    "buttonSilverTop": "#D9DCDE",
+    "buttonSilverBottom": "#A3A9AD",
+    "osd": "#FF9900",
+    "progress": "#FF9900",
+    "progressTrack": "#21102E",
+    "progressBorder": "#704290",
+    "entryBackground": "#442266",
+    "onDemandBorder": "#704290"
+  },
+  "guide": {
+    "image": "assets/dc2d970d66267dcdf11fd554118e563162212e9747983515a07c15886fdd1909.png",
+    "placement": "Scramble",
+    "size": 96,
+    "opacity": 0.5
+  },
+  "info": {
+    "image": null,
+    "placement": "Tile",
+    "size": 96,
+    "opacity": 0.5
+  },
+  "sameBackground": true,
+  "programBlockMode": "Themed",
+  "programBlockColor": "#442266",
+  "programBlockArtwork": true,
+  "programColors": {
+    "television": "#442266",
+    "sports": "#51306B",
+    "kids": "#603880",
+    "movies": "#37204E"
+  },
+  "hasChanges": true
+}

@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="1000" Height="445" Background="#252A2F"><Grid.Resources>
+        <SolidColorBrush x:Key="Gunmetal" Color="#343A40" />
+        <SolidColorBrush x:Key="GuideBlue" Color="#173B68" />
+        <SolidColorBrush x:Key="KidsBlue" Color="#4F86BE" />
+        <SolidColorBrush x:Key="LineBrush" Color="#596168" />
+        <LinearGradientBrush x:Key="TransitionalSilver" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#A3A8AB" Offset="0" />
+            <GradientStop Color="#8B9195" Offset="0.5" />
+            <GradientStop Color="#666E74" Offset="1" />
+        </LinearGradientBrush>
+        <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Arial" /><Setter Property="Foreground" Value="White" /></Style>
+        <Style TargetType="TextBox"><Setter Property="FontFamily" Value="Arial" /><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="White" /><Setter Property="Background" Value="#20252A" /><Setter Property="BorderBrush" Value="#667078" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="10,8" /><Setter Property="CaretBrush" Value="White" /></Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="#20252A" />
+            <Setter Property="Background" Value="#D3D6D8" />
+            <Setter Property="BorderBrush" Value="#16191C" />
+            <Setter Property="Padding" Value="8,6" />
+
+            <Setter Property="ItemTemplate">
+                <Setter.Value><DataTemplate><TextBlock Text="{Binding}" Foreground="#20252A" /></DataTemplate></Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#20252A" />
+            <Setter Property="Background" Value="#F7F8F9" />
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#BEDCED" /></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#BEDCED" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="RemoteButton" TargetType="Button">
+            <Setter Property="Height" Value="40" /><Setter Property="Padding" Value="20,0" /><Setter Property="Background" Value="{StaticResource GuideBlue}" /><Setter Property="Foreground" Value="White" /><Setter Property="BorderBrush" Value="#111416" /><Setter Property="BorderThickness" Value="2" /><Setter Property="FontFamily" Value="Arial" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" /></Border></ControlTemplate></Setter.Value></Setter>
+            <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.88" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4" /></Trigger></Style.Triggers>
+        </Style>
+        <Style x:Key="SilverButton" TargetType="Button" BasedOn="{StaticResource RemoteButton}"><Setter Property="Background" Value="#C9CDD0" /><Setter Property="Foreground" Value="#252A2F" /></Style>
+        <Style x:Key="Section" TargetType="Border"><Setter Property="Background" Value="{StaticResource Gunmetal}" /><Setter Property="BorderBrush" Value="{StaticResource LineBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="16" /></Style>
+        <Style TargetType="DataGrid">
+
+            <Setter Property="RowBackground" Value="#2D3338" />
+            <Setter Property="AlternatingRowBackground" Value="#343A40" />
+            <Setter Property="AlternationCount" Value="2" />
+            <Setter Property="Background" Value="#2D3338" /><Setter Property="Foreground" Value="White" /><Setter Property="BorderBrush" Value="#596168" /><Setter Property="GridLinesVisibility" Value="Horizontal" /><Setter Property="HorizontalGridLinesBrush" Value="#50585E" /><Setter Property="HeadersVisibility" Value="Column" /><Setter Property="AutoGenerateColumns" Value="False" /><Setter Property="IsReadOnly" Value="True" /><Setter Property="CanUserAddRows" Value="False" /><Setter Property="RowHeight" Value="31" /><Setter Property="ColumnHeaderHeight" Value="31" /><Setter Property="SelectionMode" Value="Single" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#20252A" /><Setter Property="Foreground" Value="#D5D9DC" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="Padding" Value="9,0" /><Setter Property="BorderBrush" Value="#596168" /></Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="White" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="8,0" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource GuideBlue}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+                <DataTrigger Binding="{Binding IsIncluded}" Value="False">
+                    <Setter Property="Background" Value="#292D31" />
+                    <Setter Property="Foreground" Value="#92999F" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsAnchorHighlighted}" Value="True"><Setter Property="Background" Value="#AA1923" /><Setter Property="Foreground" Value="White" /></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PreviewCellEditor" TargetType="TextBox">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#20252A" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="SelectionBrush" Value="#4F86BE" />
+            <Setter Property="BorderBrush" Value="#A3A8AB" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="PreviewCellText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type DataGridCell}}}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="8,0" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style x:Key="CellButton" TargetType="Button" BasedOn="{StaticResource SilverButton}"><Setter Property="Height" Value="25" /><Setter Property="Padding" Value="8,0" /><Setter Property="FontSize" Value="11" /><Setter Property="Margin" Value="3,0" /></Style>
+    </Grid.Resources>
+
+    <Grid><Grid.RowDefinitions><RowDefinition Height="70" /><RowDefinition Height="*" /><RowDefinition Height="58" /></Grid.RowDefinitions><Border Background="{StaticResource TransitionalSilver}" BorderBrush="#15191C" BorderThickness="0,0,0,2">
+            <Grid Margin="24,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="PROGRAM MANAGER" FontSize="10" FontWeight="Bold" Foreground="#EBEDEE" /><TextBlock x:Name="EditorHeading" Text="ADD A PROGRAM" FontSize="27" FontWeight="Bold" /></StackPanel>
+                <TextBlock x:Name="EditorSteps" Grid.Column="1" Text="SELECT  ·  INSPECT  ·  REGISTER" VerticalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#E6E9EB" />
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="22,12"><Border Style="{StaticResource Section}" Margin="0,0,0,13" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="1 · SELECT CONTENT" FontWeight="Bold" FontSize="11" Foreground="#BFC7CC" />
+                        <Grid Margin="0,11,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="FolderTextBox" VerticalContentAlignment="Center" ToolTip="Choose a show folder or one video file." />
+                            <Button Grid.Column="1" Content="SELECT FOLDER" Style="{StaticResource SilverButton}" Margin="10,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Section}" Margin="0,0,0,13" Padding="10">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.4*" /><ColumnDefinition Width="0.65*" /><ColumnDefinition Width="0.7*" /><ColumnDefinition Width="1.2*" /></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,12,0"><TextBlock Text="PROGRAM TITLE" FontSize="10" FontWeight="Bold" Foreground="#BFC7CC" /><TextBox x:Name="ShowTitleTextBox" Margin="0,6,0,0" /></StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="YEAR" FontSize="10" FontWeight="Bold" Foreground="#BFC7CC" /><TextBox x:Name="YearTextBox" Margin="0,6,0,0" /></StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,12,0"><TextBlock Text="DEFAULT TYPE" FontSize="10" FontWeight="Bold" Foreground="#BFC7CC" /><ComboBox x:Name="MediaKindCombo" Margin="0,6,0,0"><ComboBoxItem Content="TV Series" Tag="shows" /><ComboBoxItem Content="Movies" Tag="movies" /><ComboBoxItem Content="Special / Unnumbered" Tag="other_videos" /></ComboBox></StackPanel>
+                        <StackPanel Grid.Column="3"><TextBlock Text="ADD A CHANNEL" FontSize="10" FontWeight="Bold" Foreground="#BFC7CC" /><ComboBox x:Name="ChannelCombo" Margin="0,6,0,0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#20252A" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+                    </Grid>
+                </Border>
+
+                <DataGrid x:Name="TourEpisodes" Height="100" Margin="0,0,0,4"><DataGrid.Columns><DataGridTextColumn Header="INCLUDE" Binding="{Binding Include}" Width="85" /><DataGridTextColumn Header="TYPE" Binding="{Binding Kind}" Width="100" /><DataGridTextColumn Header="SEASON" Binding="{Binding Season}" Width="80" /><DataGridTextColumn Header="EPISODE" Binding="{Binding Episode}" Width="80" /><DataGridTextColumn Header="TITLE" Binding="{Binding Title}" Width="*" /></DataGrid.Columns></DataGrid></StackPanel><StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,8"><Button Content="CANCEL" Style="{StaticResource SilverButton}" Margin="0,0,12,0" /><Button Content="ADD PROGRAM" Style="{StaticResource RemoteButton}" /></StackPanel></Grid></Grid>

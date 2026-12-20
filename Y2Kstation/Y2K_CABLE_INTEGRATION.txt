@@ -1,0 +1,3 @@
+Y2K Station | Y2K Cable Integration
+
+Station is an optional component. Update the existing installation from Setup to preserve the library and the current storage location. The user manual covers launching Station and configuring its input.

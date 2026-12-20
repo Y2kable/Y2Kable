@@ -1,0 +1,5 @@
+Y2K Station 0.1.51
+
+Start Station from the installed shortcut or open it from Y2Kable. If the tray is empty, choose Add Game to register a game. Use Library > Add Library for a collection. Check the selected game, artwork and emulator settings before playing.
+
+RANDOM picks an entry from the current library. Press Backspace or select RANDOM in the bottom bar. For controller setup and launching games from Y2Kable, see the Station section of the included Y2Kable User Manual.

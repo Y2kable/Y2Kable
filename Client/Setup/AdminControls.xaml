@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#173B68"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="White"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#173B68"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="White"/>
+    <!-- Shared defaults keep new editor tables readable outside MainWindow's resources. -->
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="#30363B"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="RowBackground" Value="#343A40"/>
+        <Setter Property="AlternatingRowBackground" Value="#30363B"/>
+        <Setter Property="BorderBrush" Value="#596168"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#4C545A"/>
+        <Setter Property="VerticalGridLinesBrush" Value="#4C545A"/>
+    </Style>
+    <Style TargetType="DataGridCell">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#173B68"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#20252A"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Padding" Value="8"/>
+    </Style>
+    <Style x:Key="AdminTableEditor" TargetType="TextBox">
+        <Setter Property="Background" Value="#20252A"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CaretBrush" Value="White"/>
+        <Setter Property="SelectionBrush" Value="#173B68"/>
+        <Setter Property="BorderBrush" Value="#A7ADB1"/>
+        <Setter Property="Padding" Value="4,2"/>
+    </Style>
+    <Style x:Key="AdminSilverButton" TargetType="Button">
+        <Setter Property="Background"><Setter.Value>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#D9DCDE" Offset="0"/><GradientStop Color="#A3A9AD" Offset="1"/>
+            </LinearGradientBrush>
+        </Setter.Value></Setter>
+        <Setter Property="Foreground" Value="#30363B"/>
+        <Setter Property="BorderBrush" Value="#14181B"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="15">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value></Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.88"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#F4F09A"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

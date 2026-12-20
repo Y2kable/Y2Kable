@@ -1,0 +1,3 @@
+Y2K Station | Rpcs3 Update
+
+Set up RPCS3 and check that the game launches in the emulator. Then check the game and emulator paths in Station.

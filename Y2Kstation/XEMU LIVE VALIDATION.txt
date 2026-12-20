@@ -1,0 +1,3 @@
+Y2K Station | Xemu Live Validation
+
+To check an xemu entry, launch the game directly in xemu and then try the same game in Station. Use the same emulator and game files.

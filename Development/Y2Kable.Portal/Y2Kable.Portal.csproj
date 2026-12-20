@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><Y2KableDependenciesRoot Condition="'$(Y2KableDependenciesRoot)' == ''">../Y2Kable.Server/bin/Release/net10.0-windows</Y2KableDependenciesRoot><Version>1.0.0.0</Version><TargetFramework>net10.0-windows</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><OutputType>WinExe</OutputType><AssemblyName>Y2Kable Control Service</AssemblyName><AssemblyTitle>Y2Kable Control Service</AssemblyTitle><Title>Y2Kable Control Service</Title><Product>Y2Kable Control Service</Product><Description>Y2Kable Control Service</Description></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Y2Kable.AdminTools/FamilyPipeProtocol.cs" Link="FamilyPipeProtocol.cs" />
+    <ProjectReference Include="../Y2Kable.Core/Y2Kable.Core.csproj" />
+    <ProjectReference Include="../Y2Kable.Management/Y2Kable.Management.csproj" />
+    <ProjectReference Include="../Y2Kable.Streaming/Y2Kable.Streaming.csproj" />
+    <Content Update="wwwroot/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../Y2Kable.Server/ArchiveMovieIndex.cs" Link="Streams/ArchiveMovieIndex.cs" /><Compile Include="../Y2Kable.Server/IptvRelay.cs" Link="Streams/IptvRelay.cs" /><Compile Include="../Y2Kable.Server/StreamsEndpoints.cs" Link="Streams/StreamsEndpoints.cs" /></ItemGroup></Project>

@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)Documentation/AUX 3 - LAN Streaming Guide.txt" Link="Docs/AUX 3 - LAN Streaming Guide.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Condition="Exists('$(MSBuildThisFileDirectory)StreamingDependencies/ffmpeg.exe')" Include="$(MSBuildThisFileDirectory)StreamingDependencies/ffmpeg.exe" Link="StreamTools/ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)StreamingDependencies/LICENSE.txt;$(MSBuildThisFileDirectory)StreamingDependencies/NOTICE.txt;$(MSBuildThisFileDirectory)StreamingDependencies/NAudio-LICENSE.txt;$(MSBuildThisFileDirectory)StreamingDependencies/dependency.json" Link="StreamTools/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckAux3Dependency" BeforeTargets="PrepareForPublish">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)StreamingDependencies/ffmpeg.exe')" Text="Run RestoreStreamTools.ps1 from Source before publishing AUX 3." />
+  </Target>
+</Project>

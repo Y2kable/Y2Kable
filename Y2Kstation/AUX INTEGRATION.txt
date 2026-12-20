@@ -1,0 +1,3 @@
+Y2K Station | Aux Integration
+
+Choose Station in the Host or Client installer to make it available on that PC. To add games, open Station and choose Add Game or use Library > Add Library.

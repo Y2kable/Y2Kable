@@ -1,0 +1,68 @@
+<UserControl x:Class="Y2Kable.AdminTools.FamilyControlsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Arial" Background="#252A2F">
+ <UserControl.Resources>
+  <BooleanToVisibilityConverter x:Key="BooleanVisibility"/>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#F6F7F8"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#252A2F"/><Setter Property="BorderBrush" Value="#687178"/><Setter Property="CaretBrush" Value="White"/><Setter Property="Padding" Value="8,7"/><Setter Property="FontSize" Value="14"/></Style>
+  <Style x:Key="FamilyButton" TargetType="Button">
+   <Setter Property="Background" Value="#173B68"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#14181B"/><Setter Property="BorderThickness" Value="2"/><Setter Property="Padding" Value="16,10"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14"><ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#F4F09A"/></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="SilverFamilyButton" TargetType="Button" BasedOn="{StaticResource FamilyButton}"><Setter Property="Background" Value="#C9CDD0"/><Setter Property="Foreground" Value="#252A2F"/></Style>
+  <Style x:Key="FamilySwitch" TargetType="CheckBox">
+   <Setter Property="Width" Value="40"/><Setter Property="Height" Value="23"/><Setter Property="Margin" Value="9,0,0,0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Border x:Name="Track" Background="#7B848A" BorderBrush="#1B2024" BorderThickness="1" CornerRadius="12"><Ellipse x:Name="Thumb" Width="17" Height="17" Fill="White" HorizontalAlignment="Left" Margin="2"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#4F86BE"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#F4F09A"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="34,27,34,30">
+   <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="COMPUTER SETTINGS" FontSize="10" Foreground="#BFC6CA" FontWeight="Bold"/><TextBlock Text="PC Controls" FontSize="34" Margin="0,4,0,0"/><TextBlock Text="Playback, web content playback, pixelation, Kid Mode and bedtime for each Y2Kable PC." TextWrapping="Wrap" Foreground="#B5BDC2" Margin="0,8,16,0"/></StackPanel>
+    <Button x:Name="SaveButton" Grid.Column="1" Content="SAVE CHANGES" Style="{StaticResource FamilyButton}" Click="Save_Click" IsEnabled="{Binding CanSave}" VerticalAlignment="Bottom"/>
+   </Grid>
+   <Border Background="#202B36" BorderBrush="#4F86BE" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,18">
+    <StackPanel><TextBlock Text="HOUSEHOLD CONNECTIONS" FontWeight="Bold" Foreground="#F4F09A"/><TextBlock Text="Connected PCs report their settings here. Use PC setting follows the choice saved on that computer. An offline PC receives changes when it reconnects." TextWrapping="Wrap" Margin="0,7,0,0" Foreground="#D2D9DE"/></StackPanel>
+   </Border>
+   <Border Background="#343A40" BorderBrush="#596168" BorderThickness="1" CornerRadius="10">
+    <StackPanel>
+     <Grid Margin="20"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="CLIENT PCS" FontSize="10" FontWeight="Bold" Foreground="#BFC6CA"/><TextBlock Text="Around the house" FontSize="20" Margin="0,5,0,0"/></StackPanel>
+      <WrapPanel Grid.Column="1" VerticalAlignment="Center"><Button x:Name="PinButton" Content="{Binding PinButtonText}" Click="Pin_Click" Style="{StaticResource SilverFamilyButton}" IsEnabled="{Binding CanSave}" Margin="0,0,9,0"/><Button Content="ADD PC PROFILE" Click="AddProfile_Click" Style="{StaticResource FamilyButton}" IsEnabled="{Binding CanSave}"/></WrapPanel>
+     </Grid>
+     <ItemsControl x:Name="ClientRows" ItemsSource="{Binding Clients}">
+      <ItemsControl.ItemTemplate><DataTemplate>
+       <Border BorderBrush="#596168" BorderThickness="0,1,0,0" Padding="20,18,20,10">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+         <StackPanel Grid.RowSpan="2" Margin="0,0,20,0">
+          <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" FontSize="16" FontWeight="Bold" AutomationProperties.Name="PC profile name"/>
+          <TextBlock Text="{Binding ComputerNameLabel}" FontSize="11" Foreground="#B5BDC2" Margin="0,7,0,0" TextWrapping="Wrap" ToolTip="Actual computer name (not the editable display name)" AutomationProperties.Name="Actual computer name"/>
+          <Button Content="Remove profile" Click="RemoveProfile_Click" Style="{StaticResource SilverFamilyButton}" Visibility="{Binding CanRemove, Converter={StaticResource BooleanVisibility}}" IsEnabled="{Binding CanRemove}" FontSize="10" Padding="9,5" HorizontalAlignment="Left" Margin="0,9,0,8"/>
+         </StackPanel>
+         <TextBlock Grid.Column="1" Text="{Binding ProfileStatus}" FontSize="11" TextWrapping="Wrap" Foreground="#B5BDC2" HorizontalAlignment="Right" Margin="0,0,0,12"/>
+         <WrapPanel Grid.Column="1" Grid.Row="1" VerticalAlignment="Center">
+          <StackPanel Margin="0,0,20,12"><TextBlock Text="Playback" Foreground="#F6F7F8" FontWeight="Bold" Margin="0,0,0,6"/><ComboBox SelectedIndex="{Binding PlaybackMode, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" Width="170" AutomationProperties.Name="PC playback mode" ItemsSource="{Binding PlaybackChoices}" ToolTip="{Binding PlaybackHelp}"/></StackPanel>
+          <StackPanel Width="168" Margin="0,0,20,12"><TextBlock Text="Web content playback" Foreground="#F6F7F8" FontWeight="Bold" Margin="0,0,0,6"/>
+            <ComboBox SelectedIndex="{Binding WebPlayback, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" AutomationProperties.Name="Web content playback" ToolTip="IPTV, Internet Archive and WeatherStar">
+             <ComboBoxItem Content="Use PC setting"/><ComboBoxItem Content="Via Y2Kable Host"/><ComboBoxItem Content="Direct Internet"/>
+            </ComboBox><TextBlock Text="{Binding WebStatus}" TextWrapping="Wrap" Foreground="#BFC6CA" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+           <StackPanel Margin="0,0,20,12"><TextBlock Text="Pixelation" Foreground="#F6F7F8" FontWeight="Bold" Margin="0,0,0,6"/><ComboBox SelectedIndex="{Binding Pixelation, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" Width="145" AutomationProperties.Name="PC channel-change pixelation" ToolTip="Pixelated transition when changing channels"><ComboBoxItem Content="Use PC setting"/><ComboBoxItem Content="1 second"/><ComboBoxItem Content="0.5 seconds"/><ComboBoxItem Content="Off"/></ComboBox></StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,20,12"><TextBlock Text="Kid Mode" Foreground="#F6F7F8" VerticalAlignment="Center" FontWeight="Bold"/><CheckBox IsChecked="{Binding KidMode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FamilySwitch}" AutomationProperties.Name="Kid Mode"/></StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,20,12"><TextBlock Text="Bedtime" Foreground="#F6F7F8" VerticalAlignment="Center" FontWeight="Bold"/><CheckBox IsChecked="{Binding Bedtime, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FamilySwitch}" AutomationProperties.Name="Bedtime"/></StackPanel>
+          <StackPanel Margin="0,0,0,10"><TextBlock Text="Bedtime Limit" Foreground="#F6F7F8" FontWeight="Bold" Margin="0,0,0,6"/><StackPanel Orientation="Horizontal"><TextBox Text="{Binding Start, UpdateSourceTrigger=PropertyChanged}" Width="105" AutomationProperties.Name="Bedtime start" ToolTip="24-hour time or a time such as 10:00 PM"/><TextBlock Text="to" Margin="9,0" VerticalAlignment="Center" Foreground="#BFC6CA"/><TextBox Text="{Binding End, UpdateSourceTrigger=PropertyChanged}" Width="105" AutomationProperties.Name="Bedtime end" ToolTip="24-hour time or a time such as 7:00 AM"/></StackPanel></StackPanel>
+         </WrapPanel>
+        </Grid>
+       </Border>
+      </DataTemplate></ItemsControl.ItemTemplate>
+     </ItemsControl>
+     <TextBlock Text="{Binding TimeZoneLabel}" TextWrapping="Wrap" Foreground="#BFC6CA" Margin="20,8,20,18" FontSize="12"/>
+    </StackPanel>
+   </Border>
+   <Grid Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="FamilyStatus" Text="{Binding Status}" TextWrapping="Wrap" Foreground="#F4F09A" Margin="0,0,18,0" VerticalAlignment="Center"/><Button Grid.Column="1" Content="RELOAD SAVED" Style="{StaticResource SilverFamilyButton}" Click="Reload_Click"/></Grid>
+  </StackPanel>
+ </ScrollViewer>
+</UserControl>

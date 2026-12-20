@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Y2Kable — Your television</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/vendor/hls.min.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#monitor">Skip to television</a>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Y2Kable home">Y2<span>K</span>able</a>
+    <span class="edition">YOUR LOCAL TELEVISION</span>
+    <nav aria-label="Page sections"><a href="#monitor">Watch</a><a href="#library">Library</a></nav>
+  </header>
+  <main>
+    <section class="connection-bar" aria-label="Browser connection">
+      <div><strong id="connection-label" data-state="connecting">Connecting</strong><p id="connection-message" role="status">Checking this browser’s connection…</p></div>
+      <div class="connection-actions"><button id="retry" type="button" class="secondary">Check connection</button><button id="logout" type="button" class="secondary" hidden>Lock this browser</button></div>
+    </section>
+    <noscript><p class="notice">JavaScript is required to connect and play television. Enable it for this local server address, then reload.</p></noscript>
+    <section id="access-panel" class="access-panel" aria-labelledby="access-heading" hidden>
+      <div class="access-intro">
+        <p class="eyebrow">PROTOTYPE ONLY</p>
+        <h1 id="access-heading">Development access</h1>
+        <p>This temporary shared code helps prevent accidental access while Y2Kable is being developed. It is not a permanent account or parental control.</p>
+        <p class="muted">Enter the code from the server owner once in this browser. The owner can remove this optional guard from the server configuration.</p>
+      </div>
+      <form id="access-form" autocomplete="off">
+        <label for="prototype-code">Development access code</label>
+        <input id="prototype-code" type="password" required autocomplete="off" spellcheck="false" aria-describedby="access-help">
+        <p id="access-help" class="field-help">Use only on your trusted home network. Do not use an account password or parental PIN.</p>
+        <button id="access-submit" type="submit" disabled>Continue to television</button>
+        <div id="access-message" class="form-message" role="alert"></div>
+      </form>
+    </section>
+    <section id="monitor" class="monitor-grid" aria-labelledby="monitor-heading">
+      <div class="television panel">
+        <div class="panel-heading"><h2 id="monitor-heading">Watch</h2><span class="eyebrow">Y2KABLE</span></div>
+        <div class="screen">
+          <video id="video" controls playsinline preload="none" aria-label="Television player"></video>
+          <p id="player-empty">Connect this browser to watch.</p>
+        </div>
+        <div class="now-watching"><div><p class="eyebrow">SELECTED</p><h3 id="selected-title">Your television</h3></div><button id="stop" type="button" class="secondary" disabled>Stop</button></div>
+        <p id="current-program" class="program-description"></p>
+        <p id="player-message" class="player-message" role="status">Connect this browser to watch.</p>
+      </div>
+      <aside class="channel-panel panel" aria-labelledby="channels-heading">
+        <div class="panel-heading"><h2 id="channels-heading">Live channels</h2></div>
+        <p class="section-note">About 30 seconds behind live. Delay can be shorter when a stream has just started.</p>
+        <div id="channels" class="channel-list"><p class="empty">Connect to see your channels.</p></div>
+      </aside>
+    </section>
+    <section class="connection-checks" aria-labelledby="checks-heading">
+      <details><summary id="checks-heading">Connection checks <span>Server and viewing access</span></summary>
+        <dl class="checks-grid"><div><dt>Connection type</dt><dd id="transport-state">Not checked</dd></div><div><dt>Server</dt><dd id="server-name">Not connected</dd></div><div><dt>Server response</dt><dd id="server-state">Not checked</dd></div><div><dt>Live television</dt><dd id="live-state">Not checked</dd></div><div><dt>Viewing access</dt><dd id="policy-state">Not checked</dd></div><div><dt>Library</dt><dd id="catalog-state">Not checked</dd></div><div><dt>Last server check</dt><dd id="checked-at">Not checked</dd></div></dl>
+        <p class="field-help">Access is checked every 3 seconds while this page is active. Server status is checked every 15 seconds. Playback stops when you leave this tab; choose a title to start again.</p>
+      </details>
+    </section>
+    <section id="library" class="library panel" aria-labelledby="library-heading">
+      <div class="library-heading"><div><p class="eyebrow">ON DEMAND</p><h2 id="library-heading">Your library</h2></div><div class="search-field"><label for="search">Search titles, series and descriptions</label><input id="search" type="search" placeholder="Search your library" disabled autocomplete="off"></div></div>
+      <p class="section-note">Open a collection to explore. Some file formats or codecs cannot play in a browser; those titles are listed without a play or download link.</p>
+      <div id="catalog" class="library-tree"><p class="empty">Connect to explore your library.</p></div>
+    </section>
+  </main>
+  <footer><strong>Y2Kable</strong><p>Your server. Your channels. No account or cloud service required.</p><p>Open this server by its local IP address or hostname on port 9899. Trusted-LAN HTTP is not encrypted. Do not expose this prototype to the Internet.</p></footer>
+</body>
+</html>

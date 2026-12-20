@@ -1,0 +1,135 @@
+Y2Kable AUX 3 - LAN Streaming Guide
+Y2Kable 0.3.28.6 / Stream Sender 0.2.0.5 / Y2Ksettings 0.5.15
+November 22, 2026
+
+START STREAMING
+1. Update Y2Kable on the receiving PC, then open it normally.
+2. On the gaming laptop, install or update Y2Kable with the Client package
+   (or Host if that PC is your channel server). Stream Sender is included,
+   installed and updated with Settings and Station. Existing Sender profiles
+   and its detected installation location are kept. No separate download.
+   Open the Y2Kable Stream Sender shortcut after setup.
+3. Open Stream Sender. Choose Running Application or Entire Display and select
+   your game window or monitor. The game must already be running.
+4. Select the receiving PC in the Y2Kable sessions table. Choose Start stream.
+5. Use the normal input button or A key on that receiving PC to select AUX 3.
+
+There are no AUX 3 pairing codes, authorization lists or enable switches.
+The Sender remembers the receiver, source, resolution, audio and encoder. It
+continues using that same receiver until you choose another one. If the receiver,
+network or source disappears, it waits and reconnects automatically. It never
+switches to another available PC by itself. Selecting another table row while
+streaming moves the session to that PC after closing the previous connection.
+
+The Sender does not change the receiver's input. Leaving AUX 3 pauses capture,
+encoding and decoding. Returning to AUX 3 resumes them. One prepared Sender can
+use a receiver at a time; another Sender waits instead of taking over.
+
+THE HOST AND YOUR NETWORK
+The Host publishes the AUX 3 availability of its connected Clients. The Sender
+uses that existing network and also discovers receivers directly on your LAN.
+Video and audio travel directly between the two PCs, not through the Host.
+Direct discovery and the remembered address keep AUX 3 usable when the Host is
+temporarily offline. Old receivers in the table say Update receiver.
+
+Keep both PCs on the same local IPv4 network. If Windows Firewall asks, allow
+Y2Kable and Stream Sender on your private network. Guest Wi-Fi/client isolation
+can prevent local discovery. No cloud account or internet port forwarding is
+needed. This workflow trusts your local network.
+
+SETTINGS AND KID MODE
+Y2Ksettings > AUX displays receiver status: online, waiting, prepared, receiving
+or hidden in Kid Mode. This section is for monitoring; select the destination
+in Stream Sender.
+
+Y2Ksettings > Playback has one optional checkbox: Hide AUX 3 in Kid Mode.
+It is off by default. When checked, Kid Mode skips AUX 3 in the input cycle,
+blocks direct entry and removes the offline AUX 3 button. Enabling Kid Mode
+while watching AUX 3 stops that viewing session. The last known Kid Mode state
+is remembered for times when the Host is unavailable. Turning Kid Mode off
+makes AUX 3 available again; select that input to resume watching.
+
+HOST OFFLINE
+If the Client cannot connect to the Host at startup, choose Watch AUX 3 - LAN
+stream on its connection screen. This uses the same receiver and Screen Fit.
+The button is absent when Hide AUX 3 in Kid Mode applies. A running AUX 3 session
+can continue if its Host connection is lost. Returning to TV restores the normal
+Host connection requirement. Existing bedtime controls still apply.
+
+PICTURE, SOUND AND CONTROLS
+F8 opens the existing Screen Fit controls. All four edges remain independent.
+There is no separate streaming margin setup. Streaming does not change Windows
+resolution or desktop margins. Start with 640 x 480, 60 FPS target and Auto
+encoding for a 4:3 CRT. Differently shaped sources are fitted and centered;
+black bars already inside a game or desktop remain part of the captured source.
+In Stream Sender, use Picture > Crop to 4:3 for a centered 4:3 game inside a
+widescreen source. Sender removes the surrounding sides, or top and bottom,
+before resizing and encoding. With 640 x 480 output, the game uses the full
+640 x 480 picture instead of enlarging a smaller picture after transmission.
+Use Original to send the full source again. Select Apply changes to use a new
+picture setting while connected. The choice is remembered for each source and saved profile.
+The receiver's 4:3 remote button and C key do nothing on AUX 3. They still work
+for TV playback and AUX 2 DVDs. F8 Screen Fit remains available on AUX 3.
+Cropping intentionally hides content outside the center; it does not stretch it.
+The green AUX input label disappears after about two and a half seconds.
+
+Send system audio includes other apps on the sending PC. The laptop's local
+sound keeps working. Receiver volume and mute use the normal Y2Kable controls.
+The volume bar appears above AUX playback. AUX 3 volume changes only the stream,
+not the Windows master volume. Audio uses short low-delay packets and bounded,
+sample-aligned playback buffers to reduce delay and clicks after interruptions.
+Update both the receiver and Sender for the picture and audio corrections.
+Keep the game controller connected to the gaming laptop. No virtual audio or
+controller driver is installed. If application capture fails, restore the game
+window or choose Entire Display.
+
+PROFILES, RESTARTS AND THE TRAY
+Your last started stream is saved automatically. Save profile also lets you keep
+several named configurations. Loading a profile does not launch the game.
+Closing or minimizing an active Sender keeps it in the system tray. The tray
+menu opens it, stops the stream, or exits. Exit preserves the active intent for
+the next launch, including after a Sender update. Stop stream clears that intent
+so it stays stopped next time. Capture settings remain editable while connected,
+waiting for AUX 3 or reconnecting. Select Apply changes to save your selections
+and restart the stream with them. Until then, the current stream continues.
+The chosen receiver can be changed while running.
+Opening the Sender shortcut again restores its existing window from the tray.
+It does not start a second Sender or reset your selections. A missing selected
+application stays named in the source list until it becomes available again.
+
+UPDATING
+Use Y2Kable Client Setup.exe from the complete Client download on the receiving
+PC. For a Personal .7z download, extract the .7z, then extract its inner ZIP.
+Use the Client package on the gaming laptop, or Host if it runs your channels.
+Stream Sender is included and updated by the same setup as Settings and Station.
+Setup reuses an existing standalone Sender and keeps its saved profiles.
+Keep the extracted package outside the installed application folder. Both role
+packages include Sender, capture dependencies, runtimes and current source.
+No separate Sender download or repair script is needed.
+
+PERFORMANCE
+60 FPS is a target. Auto tries NVIDIA NVENC, Intel Quick Sync, AMD AMF, then
+software encoding. The receiver tries D3D11 decoding and falls back to software.
+The earlier transport tests on this Intel N150 PC measured about 125 ms median
+picture age while sending and receiving on the same PC, with audio enabled.
+The shared test UI displayed about 32-33 FPS. Those measurements exclude a
+separate-PC LAN connection, physical display latency, HDMI conversion and CRT.
+Longshot, the gaming laptop and the actual laptop-to-S13-to-CRT route still need
+your hardware test. Physical speaker/video synchronization has not been measured.
+
+TECHNICAL REFERENCE
+Host discovery uses UDP 9897. The Host receiver list is available to native LAN
+applications at /client/v1/aux3/receivers. Receiver discovery uses UDP 29903;
+control uses TLS on TCP 29904. Media uses encrypted UDP on a negotiated receiving
+port. Each capture activation receives a fresh media key. Discovery supplies
+connection details automatically; no extra Sender account or pairing is used.
+
+Sender preferences are under Local AppData/Y2Kable Stream Sender. Receiver
+preferences, identity, cached Kid Mode state and diagnostics live beside that
+viewer's existing settings. Old AUX pairing files are no longer used.
+StreamTools contains the pinned FFmpeg build and license/provenance files.
+The commercial-break scanner and its FFmpeg version are unchanged.
+
+Complete current source is included in Source/Y2Kable Source.zip after setup.
+The original user manual is also included with Client. This guide supplements
+that manual with the current AUX 3 workflow.

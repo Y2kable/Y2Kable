@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Y2Kable Setup</AssemblyName>
+    <Version>1.7.6</Version><UseWPF>true</UseWPF><RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained><PublishSingleFile>true</PublishSingleFile><EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <ApplicationIcon>Y2Kable.ico</ApplicationIcon>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract><AppHostDotNetSearch>AppLocal</AppHostDotNetSearch>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="Brand.png" LogicalName="Y2Kable.Installer.Brand.png" /></ItemGroup>
+<ItemGroup><Compile Include="../Uninstaller/Y2Button.cs" Link="Y2Button.cs"/><Compile Include="../SetupLayout.cs" Link="SetupLayout.cs"/></ItemGroup><ItemGroup><Compile Include="../ChannelPackageFiles.cs" Link="ChannelPackageFiles.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Setup/GlobalUsings.cs;../LowResolutionForms.cs" />
+    <EmbeddedResource Include="../Setup/Brand.png" LogicalName="Y2Ksettings.Brand.png" />
+    <EmbeddedResource Include="../Setup/AdminTour.xml" LogicalName="AdminTour.xml" />
+    <EmbeddedResource Include="../Setup/ImportTour.xml" LogicalName="ImportTour.xml" />
+    <ProjectReference Include="../Development/Y2Kable.Core/Y2Kable.Core.csproj" />
+  </ItemGroup>
+</Project>

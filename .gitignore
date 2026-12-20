@@ -1,0 +1,129 @@
+# Opt in to file types. Review any new extension before adding it.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/*.md
+!/docs/*.md
+!/docs/Y2Kable User Manual.pdf
+!/.github/**/*.md
+!/.github/*.md
+!/.github/ISSUE_TEMPLATE/*.yml
+!*.cs
+!*.c
+!*.csproj
+!*.xaml
+!*.ps1
+!*.manifest
+!*.props
+!*.targets
+!/Build/*.py
+!/Build/*.ps1
+!/Setup/*Tour.xml
+!**/Themes/Halloween/theme.json
+!/Development/Y2Kable.Themes/Halloween/theme.json
+!**/Themes/Halloween/bat.png
+!**/Themes/Logo.png
+!/Development/Y2Kable.Themes/Halloween/bat.png
+!/Development/Y2Kable.Themes/Logo.png
+!**/Assets/Y2Kable.png
+!**/Assets/Y2Kable.ico
+!/Development/Y2Kable.AdminTools/Assets/AdminTools.ico
+!/Installer/Y2Kable.ico
+!/Installer/Brand.png
+!/Setup/Brand.png
+!/Y2Ksettings/Source/Brand.png
+!/Y2Ksettings/Source/Settings.ico
+!/Y2Kstation/Y2Kstation.ico
+!/Development/Y2Kable.Portal/wwwroot/*.js
+!/Development/Y2Kable.Portal/wwwroot/*.css
+!/Development/Y2Kable.Portal/wwwroot/*.html
+!/Development/Y2Kable.Portal/wwwroot/brand-logo.png
+!/Development/Y2Kable.Portal/wwwroot/vendor/hls.min.js
+!/Development/Y2Kable.Portal/wwwroot/vendor/hls.LICENSE
+!/Development/Y2Kable.Portal/wwwroot/vendor/provenance.json
+!/StreamingDependencies/dependency.json
+!/StreamingDependencies/*LICENSE.txt
+!/StreamingDependencies/NOTICE.txt
+!/Documentation/AUX 3 - LAN Streaming Guide.txt
+!**/NativePlugins/*/README.txt
+!/docs/licenses/*.txt
+
+# Never traverse local installations, packages or developer profiles.
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+.github/workflows/
+node_modules/
+__pycache__/
+.venv/
+[Dd]ata/
+[Ll]ogs/
+[Cc]ache/
+[Tt]emp/
+[Bb]ackups/
+[Dd]iagnostics/
+[Rr]eleases/
+[Pp]ayload/
+[Cc]hannels/
+Starter Channels/
+Y2Kable Library/
+[Dd]ownloads/
+[Pp]ersonal*/
+[Dd]esign References/
+TestResults/
+publish/
+artifacts/
+*.local.*
+*.user.*
+*.g.cs
+*.AssemblyInfo.cs
+*_wpftmp.csproj
+*.secrets.*
+*Credentials*.ps1
+AGENTS.md
+CLAUDE.md
+*Handoff*.md
+*Private*.md
+*Personal*.md
+.env*
+*.pfx
+*.key
+*.pem
+*.log
+*.pdb
+*.exe
+*.dll
+*.zip
+*.7z
+*.bak
+*.db
+*.sqlite*
+
+!/Uninstaller/LegacyClientFiles.json
+
+# Packaged customer instructions
+!/Documentation/READ FIRST - Install and update.txt
+!/Documentation/THIRD PARTY SOFTWARE.txt
+!/Y2Kstation/AUX INTEGRATION.txt
+!/Y2Kstation/GAMECUBE ADAPTER UPDATE.txt
+!/Y2Kstation/ICO AND PC LABEL UPDATE.txt
+!/Y2Kstation/IR AND STEAM UPDATE.txt
+!/Y2Kstation/KNOWN_ISSUES.txt
+!/Y2Kstation/LIBRARY AND ARTWORK UPDATE.txt
+!/Y2Kstation/LIBRARY GROUPING UPDATE.txt
+!/Y2Kstation/RANDOM AND FULLSCREEN UPDATE.txt
+!/Y2Kstation/REMOVAL UPDATE.txt
+!/Y2Kstation/RPCS3 UPDATE.txt
+!/Y2Kstation/Read me.txt
+!/Y2Kstation/START HERE.txt
+!/Y2Kstation/STARTUP UPDATE.txt
+!/Y2Kstation/VALIDATION.txt
+!/Y2Kstation/XEMU LIVE VALIDATION.txt
+!/Y2Kstation/XEMU UPDATE.txt
+!/Y2Kstation/Y2K_CABLE_INTEGRATION.txt

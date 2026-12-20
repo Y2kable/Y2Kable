@@ -1,0 +1,6 @@
+Y2Kable 1.0 for Windows x64
+
+1. Extract Y2Kable Host.zip on the PC that manages the lineup. Run Y2Kable Host Setup.exe and choose Get started for a new installation. Review the channel selections and General Filler separately.
+2. Extract Y2Kable Client.zip on each additional Windows viewing PC on the same network. Run Y2Kable Client Setup.exe and select the Host when you open the Client.
+3. To update, extract the matching ZIP into a new folder. Start Setup and review the existing installation. Leave Channels unchanged for an app-only update. Keep the previous installation and personal files in place.
+4. Open Y2Kable User Manual.pdf beside Setup for detailed steps. After installation use the manual shortcut.
