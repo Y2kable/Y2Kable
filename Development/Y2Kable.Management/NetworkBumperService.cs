@@ -34,7 +34,7 @@ public sealed class NetworkBumperService(ChannelBrandingStore store)
             created.EnsureSuccessStatusCode();sourceId=(await created.Content.ReadFromJsonAsync<JsonObject>(token))?["id"]?.ToString()
                 ?? throw new IOException("Tunarr could not register the opening video.");
         }
-        var triggered=new HashSet<string>();
+        var accepted=new HashSet<string>();
         // Bounded indexing only when the user saves a newly selected video. No startup monitoring.
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);timeout.CancelAfter(TimeSpan.FromSeconds(90));
         try
@@ -50,11 +50,9 @@ public sealed class NetworkBumperService(ChannelBrandingStore store)
                         string.Equals(p["program"]?["externalId"]?.ToString(),path,StringComparison.OrdinalIgnoreCase));
                     if(match?["id"] is {} id && match["duration"]?.GetValue<double>() is >0 and <=3600000)
                         return new(asset,Path.GetFileNameWithoutExtension(source),id.ToString(),match["duration"]!.GetValue<double>());
-                    if(triggered.Add(libId))
-                    {
-                        using var scan=await http.PostAsync($"/api/media-sources/{sourceId}/libraries/{libId}/scan?forceScan=true",null,timeout.Token);
-                        scan.EnsureSuccessStatusCode();
-                    }
+                    if(!accepted.Contains(libId) &&
+                        await LocalFolderScan.TryStartAsync(http,sourceId,libId,store.Bumpers.Root,timeout.Token))
+                        accepted.Add(libId);
                 }
                 await Task.Delay(1000,timeout.Token);
             }

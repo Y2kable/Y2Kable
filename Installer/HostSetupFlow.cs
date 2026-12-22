@@ -66,9 +66,16 @@ internal sealed record HostPreferences(string PcName,string Playback,string Pare
         var store=new FamilySettingsStore(Path.Combine(InstallationOwnership.ViewerData(host),"AdminTools","family-controls.json"));
         var id=store.EnsureServerProfile();
         var settings=store.Load();
+        // Local playback has no streaming override. An explicit false means FFmpeg.
+        bool? directPlay=Playback switch {
+            "Local media files" => null,
+            "Direct Play" => true,
+            "FFmpeg" => false,
+            _ => throw new ArgumentException("Choose a playback mode.")
+        };
         store.Save(settings with{Clients=settings.Clients.Select(c=>c.Id==id.ProfileId
-            ? c with{Name=PcName,LocalPlayback=Playback=="Local media files",DirectPlay=Playback=="Direct Play"} : c).ToList()},settings.Revision);
-        PackagePaths.Write(Path.Combine(host.Root,"playback-settings.json"),new PlaybackSettings(Playback=="Direct Play"){
-            Mode=Playback=="Local media files" ? "Local" : Playback=="Direct Play" ? "Direct" : "Normal"});
+            ? c with{Name=PcName,LocalPlayback=directPlay is null,DirectPlay=directPlay} : c).ToList()},settings.Revision);
+        PackagePaths.Write(Path.Combine(host.Root,"playback-settings.json"),new PlaybackSettings(directPlay==true){
+            Mode=directPlay switch { null=>"Local", true=>"Direct", false=>"Normal" }});
     }
 }

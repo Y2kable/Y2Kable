@@ -57,9 +57,7 @@ public sealed class CommercialService : IDisposable
                 var folderItems=wanted.Where(i=>RegistrationRoot(i).Equals(folder,StringComparison.OrdinalIgnoreCase)).ToArray();
                 if(folderItems.Any(i=>result[i.Id].TunarrId is null))
                 {
-                    using var scan=await http.PostAsync($"/api/media-sources/{source["id"]}/libraries/{lib["id"]}/scan?forceScan=true",null,token);scan.EnsureSuccessStatusCode();
-                    // Tunarr indexes Archive placeholders individually. One scan can take
-                    // minutes on a large first install. Poll that scan without restarting it.
+                    bool accepted=false;
                     int pendingArchive=folderItems.Count(i=>i.ArchiveSource!=null && result[i.Id].TunarrId is null);
                     // A five-spot channel can share a folder with hundreds of General
                     // spots. A forced scan revisits that entire library.
@@ -68,6 +66,8 @@ public sealed class CommercialService : IDisposable
                     var waiting=System.Diagnostics.Stopwatch.StartNew();
                     while(waiting.Elapsed<budget && folderItems.Any(i=>result[i.Id].TunarrId is null))
                     {
+                        if(!accepted)
+                            accepted=await LocalFolderScan.TryStartAsync(http,source["id"]!.ToString(),lib["id"]!.ToString(),folder,token);
                         await Task.Delay(scanSize>45?3000:1000,token);progress?.Report("Waiting for Tunarr to index commercials…");
                         var updated=await http.GetFromJsonAsync<JsonArray>($"/api/media-libraries/{lib["id"]}/programs",token)??[];
                         var indexed=updated.Where(p=>p?["program"]?["state"]?.ToString()=="ok")
